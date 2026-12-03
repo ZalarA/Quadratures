@@ -33,18 +33,3 @@ For prescribed nodes $x_1,x_2$, set $f(x)=(x-x_1)(x-x_2)$. Both notebooks use th
 
 Example 3.6 also applies [Theorem 3.2](https://zalara.github.io/Papers/GQR.pdf#page=6). A node at infinity can change only the degree-nine moment. The five finite nodes would have to reproduce $\gamma_8=40320$, but the recurrence gives $73385484/1861$. This rules out the generalized quadrature as well.
 
-## Recovering the weights in Example 3.7
-
-The notebook computes the nodes. The following optional step uses its polynomial `h` to recover the weights from the first six moments and then checks all ten moment equations.
-
-```wolfram
-nodes = Sort[x /. NSolve[h[x] == 0, x, Reals, WorkingPrecision -> 60]];
-vand = Table[nodes[[j]]^k, {k, 0, 5}, {j, 1, 6}];
-weights = LinearSolve[vand, Table[k!, {k, 0, 5}]];
-errors = Table[weights . (nodes^k) - k!, {k, 0, 9}];
-
-N[Transpose[{nodes, weights}], 12] // TableForm
-{Min[weights] > 0, Max[Abs[errors]] < 10^-30}
-```
-
-The final check should return `{True, True}`. The largest node, approximately $50.96738549$, has weight about $2.24\times10^{-12}$. Keep the full precision of the roots when solving for the weights.
